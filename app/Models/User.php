@@ -29,4 +29,12 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /**
+     * Relazione One-to-Many: un utente ha molti articoli
+     */
+    public function articles()
+    {
+        return $this->hasMany(Article::class);
+    }
 }
